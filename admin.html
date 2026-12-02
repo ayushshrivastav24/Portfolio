@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Message Inbox | Ayush Shrivastava</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/">AS<span>/</span></a>
+      <p>PRIVATE INBOX</p>
+      <button id="logoutButton" class="quiet-button" type="button" hidden>Sign out</button>
+    </header>
+
+    <section id="loginPanel" class="login-panel" aria-labelledby="loginTitle" hidden>
+      <p class="eyebrow">AYUSH SHRIVASTAVA / PORTFOLIO</p>
+      <h1 id="loginTitle">Messages, in one place.</h1>
+      <p class="intro">Sign in to view contact form submissions.</p>
+      <form id="loginForm">
+        <label for="password">Admin password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="primary-button" type="submit">Open inbox <span aria-hidden="true">→</span></button>
+        <p id="loginStatus" class="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="inboxPanel" class="inbox-panel" hidden>
+      <div class="inbox-heading">
+        <div>
+          <p class="eyebrow">CONTACT FORM</p>
+          <h1>Inbox<span id="messageCount" class="count">0</span></h1>
+        </div>
+        <button id="refreshButton" class="quiet-button" type="button" aria-label="Refresh inbox">Refresh</button>
+      </div>
+      <div class="toolbar">
+        <div id="filters" class="filters" role="group" aria-label="Filter messages">
+          <button type="button" class="filter active" data-filter="all">All</button>
+          <button type="button" class="filter" data-filter="unread">Unread</button>
+          <button type="button" class="filter" data-filter="read">Read</button>
+        </div>
+        <p id="inboxStatus" class="status" aria-live="polite"></p>
+      </div>
+      <div id="submissions" class="submissions"></div>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
